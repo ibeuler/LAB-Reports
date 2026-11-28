@@ -1,0 +1,7 @@
+Parameter,Left_Result,Right_Result,Manual_Ref
+$h_{\text{experiment}}$ ($10^{-33}$ J$\cdot$s),1.994 $\pm$ 0.265,3.252 $\pm$ 0.584,$0.6626$ ($6.626 \times 10^{-34}$)
+$h_{\text{graphic}}$ ($10^{-33}$ J$\cdot$s),2.139 $\pm$ 0.179,3.320 $\pm$ 0.763,$0.6626$ ($6.626 \times 10^{-34}$)
+$h_{\text{graphic}}$ ($10^{-14}$ eV$\cdot$s),1.335 $\pm$ 0.112,2.072 $\pm$ 0.476,$0.4136$ ($4.136 \times 10^{-15}$)
+Work Function $\Phi$ (eV),6.049 $\pm$ 0.629,9.387 $\pm$ 2.694,From $\Phi = h \nu_0$
+Threshold $\nu_0$ ($10^{14}$ Hz),4.531,4.530,$4.39$ (Manual Fig. 2)
+Regression $R^2$,0.9862,0.9045,$1.0000$

@@ -1,0 +1,297 @@
+\documentclass[journal]{IEEEtran}
+
+% Common packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{pgfplotstable}
+\usepackage{siunitx}
+\usepackage{qrcode}
+
+\pgfplotsset{compat=1.18}
+\sisetup{separate-uncertainty=true}
+\pgfplotstableset{
+    col sep=comma,
+    every head row/.style={before row=\toprule, after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+}
+
+\begin{document}
+
+% ---------- TITLE & AUTHOR ----------
+\title{07-PHOTOELECTRIC EFFECT}
+\author{IBRAHIM H.I. ABUSHAWISH \\
+Istanbul University, Department of Physics \\
+Instructor: \\
+Experiment Date: November 24, 2026 , Report Submission Date: \\
+Course \& Section Number: PHYS4704}
+
+\markboth{Physics Laboratory Reports}{2026}
+
+\maketitle
+
+% ---------- ABSTRACT ----------
+\begin{abstract}
+The photoelectric effect was investigated using an \SI{80}{\watt} mercury discharge lamp, a $600\,\mathrm{lines/mm}$ diffraction grating ($d = \SI{1666.67}{\nano\meter}$), and a photocell electrometer ($R > \SI{e13}{\ohm}$). First-order ($m = 1$) diffraction angles and stopping potentials $V_d$ were measured independently on the Left and Right sides of the zero-order reference ($\theta_0 = \SI{0.0}{\degree}$) for violet, green, yellow, and red spectral lines, using \SI{525}{\nano\meter} and \SI{580}{\nano\meter} filters on the yellow and red lines to eliminate second-order ultraviolet overlap. Calculated wavelengths span $\SI{431.37 \pm 2.81}{\nano\meter}$ to $\SI{624.34 \pm 2.70}{\nano\meter}$. Solving four binary equation systems yielded $h_{\text{experiment}} = \SI{1.994 \pm 0.265e-33}{\joule\second}$ (Left) and $\SI{3.252 \pm 0.584e-33}{\joule\second}$ (Right). Linear regression of $K_{\max}$ versus $\nu$ gave $h_{\text{graphic}} = \SI{2.139 \pm 0.179e-33}{\joule\second}$ ($R^2 = 0.9862$, $\Phi = \SI{6.049 \pm 0.629}{\electronvolt}$) for Left and $h_{\text{graphic}} = \SI{3.320 \pm 0.763e-33}{\joule\second}$ ($R^2 = 0.9045$, $\Phi = \SI{9.387 \pm 2.694}{\electronvolt}$) for Right, compared against the manual value $h = \SI{6.626e-34}{\joule\second}$. Both fits converge to a threshold frequency of $\nu_0 = \SI{4.531e14}{\hertz}$ (Left) and $\SI{4.530e14}{\hertz}$ (Right), within \SI{3.2}{\percent} of the manual benchmark ($\SI{4.39e14}{\hertz}$).
+\end{abstract}
+
+% ---------- INTRODUCTION ----------
+\section{Introduction}
+The photoelectric effect, first noted by H.~Hertz in 1887 and studied systematically by P.~E.~A.~Lenard in 1902, refers to the emission of electrons from a metal surface illuminated by light \cite{lab_manual}. Classical wave theory predicts that photoelectron kinetic energy should scale with light intensity and occur at any frequency. However, experiments established that emission occurs only above a threshold frequency $\nu_0$, with maximum kinetic energy determined solely by frequency and emission taking place within $\sim \SI{e-9}{\second}$ \cite{lab_manual}.
+
+In 1905, A.~Einstein explained these findings by proposing that light consists of discrete energy quanta (photons) of energy $h\nu$, where beam intensity determines photon number rather than individual photon energy. R.~A.~Millikan verified this linear relation experimentally in 1916 and measured Planck's constant precisely \cite{lab_manual}. The objectives of this experiment were: (1) to observe and explain the photoelectric effect, (2) to determine Planck's constant ($h$), (3) to plot maximum photoelectron kinetic energy versus frequency, and (4) to calculate the photocathode work function $\Phi$ and threshold frequency $\nu_0$ \cite{lab_manual}.
+
+% ---------- THEORY ----------
+\section{Theory}
+
+\subsection{Stopping Potential and Photoelectric Equation}
+When light strikes the photocathode inside an evacuated tube, ejected electrons travel toward a negatively biased collector plate. Increasing the opposing potential $V_d$ stops progressively faster electrons until the photocurrent drops to zero at the stopping potential \cite{lab_manual}:
+\begin{equation}
+    e V_d = K_{\max}
+    \label{eq:stopping_potential}
+\end{equation}
+where $e = \SI{1.602176634e-19}{\coulomb}$ is the electron charge. Applying Planck's energy quantization relation \cite{lab_manual},
+\begin{equation}
+    E_n = n h \nu
+    \label{eq:planck_quantization}
+\end{equation}
+each photon transfers energy $h\nu$ to an electron, where $h = \SI{6.626e-34}{\joule\second}$ ($\SI{4.1356675e-15}{\electronvolt\second}$) is Planck's constant \cite{lab_manual}. Overcoming the surface binding potential requires a minimum energy equal to the work function $\Phi$, which defines the threshold frequency $\nu_0$:
+\begin{equation}
+    \Phi = h \nu_0
+    \label{eq:work_function}
+\end{equation}
+For $h\nu > \Phi$, the remaining energy becomes photoelectron kinetic energy \cite{lab_manual}:
+\begin{equation}
+    \frac{1}{2} m v_{\max}^2 = h \nu - \Phi
+    \label{eq:einstein_photoelectric}
+\end{equation}
+Combining Equations~\eqref{eq:stopping_potential} and \eqref{eq:einstein_photoelectric} yields the linear relation used in graphical analysis:
+\begin{equation}
+    e V_d = K_{\max} = h \nu - \Phi
+    \label{eq:linear_kv}
+\end{equation}
+
+\subsection{Grating Diffraction and Binary Systems}
+Using a transmission grating of slit spacing $d$, first-order ($m = 1$) spectral lines appear at diffraction angles $\theta$ given by Bragg's relation \cite{lab_manual}:
+\begin{equation}
+    m \lambda = d \sin\theta
+    \label{eq:grating_law}
+\end{equation}
+from which light frequency is computed using $c = \SI{2.99792458e8}{\meter\per\second}$:
+\begin{equation}
+    \nu = \frac{c}{\lambda} = \frac{m c}{d \sin\theta}
+    \label{eq:freq_from_theta}
+\end{equation}
+Substituting any two spectral lines $(i, j)$ into Equation~\eqref{eq:linear_kv} yields a binary equation system \cite{lab_manual}:
+\begin{equation}
+    e V_{d,i} = h \nu_i - \Phi, \qquad e V_{d,j} = h \nu_j - \Phi
+    \label{eq:binary_system}
+\end{equation}
+which eliminates $\Phi$ to give Planck's constant directly:
+\begin{equation}
+    h_{ij} = \frac{e (V_{d,i} - V_{d,j})}{\nu_i - \nu_j}
+    \label{eq:h_binary}
+\end{equation}
+
+% ---------- EXPERIMENTAL SETUP ----------
+\section{Experimental Setup}
+The apparatus follows Figure~4 of the laboratory manual \cite{lab_manual}:
+\begin{enumerate}
+    \item \textbf{Power Supply}: Regulated supply for the mercury lamp.
+    \item \textbf{Mercury Lamp (\SI{80}{\watt})}: Spectral light source.
+    \item \textbf{Slit (Adjustable)}: Narrow collimator entrance slit.
+    \item \textbf{Convex Lens ($f = +\SI{100}{\milli\meter}$)}: Focusing lens.
+    \item \textbf{Grating ($600\,\mathrm{lines/mm}$)}: Diffraction grating ($d = \SI{1666.67}{\nano\meter}$).
+    \item \textbf{Photocell and Electrometer ($R > \SI{e13}{\ohm}$)}: Detector mounted on a rotatable goniometer arm.
+    \item \textbf{Digital Multimeter}: Voltmeter reading $V_d$ in Volts ($\pm \SI{0.01}{\volt}$).
+    \item \textbf{Filters (\SI{525}{\nano\meter} and \SI{580}{\nano\meter})}: Long-pass filters blocking second-order UV light on yellow and red lines.
+\end{enumerate}
+
+% ---------- PROCEDURE ----------
+\section{Experimental Procedure}
+Following the laboratory manual steps \cite{lab_manual}:
+\begin{enumerate}
+    \item The mercury lamp was turned on and warmed up for \SI{15}{\minute} without switching it off during measurements.
+    \item The optical bench was aligned with the zero-order angle verified at $\theta_0 = \SI{0.0}{\degree}$.
+    \item The detector arm was rotated to align the photocell entrance with the first-order ($m = 1$) violet, green, yellow, and red lines on the Left and Right sides separately; angles $\theta$ ($\pm \SI{0.1}{\degree}$) were recorded and wavelengths and frequencies computed via Equations~\eqref{eq:grating_law} and \eqref{eq:freq_from_theta}.
+    \item At each spectral line, the steady stopping voltage $V_d$ was read from the multimeter.
+    \item To avoid second-order UV diffraction, the \SI{525}{\nano\meter} filter was placed at the photocell inlet for yellow and the \SI{580}{\nano\meter} filter for red prior to recording $V_d$.
+    \item Four binary equation systems (Equation~\eqref{eq:binary_system}) were solved per side using Equation~\eqref{eq:h_binary}.
+    \item Stopping kinetic energy was plotted against frequency, and Planck's constant $h_{\text{graphic}}$, work function $\Phi$, and threshold frequency $\nu_0$ were extracted from the linear fits.
+\end{enumerate}
+
+% ---------- DATA ANALYSIS ----------
+\section{Data Analysis}
+
+\subsection{Wavelength, Frequency, and Kinetic Energy}
+With $N = 600\,\mathrm{lines/mm}$ ($d = \SI{1666.67}{\nano\meter}$), $m = 1$, and $\theta_0 = \SI{0.0}{\degree}$, each goniometer reading gives $\theta$ directly. For the Left Yellow line ($\theta = \SI{21.0}{\degree}$, $V_d = \SI{0.71}{\volt}$), Equations~\eqref{eq:stopping_potential}, \eqref{eq:grating_law}, and \eqref{eq:freq_from_theta} yield:
+\begin{equation}
+    \lambda_{\text{Yellow,L}} = (\SI{1666.67}{\nano\meter}) \sin(\SI{21.0}{\degree}) = \SI{597.28}{\nano\meter}
+    \label{eq:ex_lambda}
+\end{equation}
+\begin{equation}
+    \nu_{\text{Yellow,L}} = \frac{\SI{2.99792e8}{\meter\per\second}}{\SI{597.28e-9}{\meter}} = \SI{5.019e14}{\hertz}
+    \label{eq:ex_freq}
+\end{equation}
+\begin{equation}
+    K_{\max,\text{Yellow,L}} = e (\SI{0.71}{\volt}) = \SI{1.138e-19}{\joule} \; (\SI{0.71}{\electronvolt})
+    \label{eq:ex_kmax}
+\end{equation}
+Propagating goniometer precision $\sigma_\theta = \SI{0.1}{\degree}$ ($\SI{1.745e-3}{\radian}$) and voltmeter resolution $\sigma_V = \SI{0.01}{\volt}$ via
+\begin{equation}
+    \sigma_\lambda = \frac{d}{m}\cos\theta\,\sigma_\theta, \qquad \sigma_\nu = \nu \cot\theta\,\sigma_\theta, \qquad \sigma_{K_{\max}} = e\,\sigma_V
+    \label{eq:err_prop}
+\end{equation}
+gives $\sigma_\lambda \approx \SI{2.70}{\nano\meter}$--$\SI{2.81}{\nano\meter}$, $\sigma_\nu \approx \SI{0.021e14}{\hertz}$--$\SI{0.045e14}{\hertz}$, and $\sigma_{K_{\max}} = \SI{0.016e-19}{\joule}$. On the Right sheet, where Red showed ``1,3 / 2,1'', $V_d = \SI{1.30}{\volt}$ was used.
+
+\subsection{Binary Equation Systems}
+Following Step~6 of the manual \cite{lab_manual}, four binary pairs (Violet--Green, Violet--Yellow, Violet--Red, and Green--Yellow) were solved per dataset using Equation~\eqref{eq:h_binary}. For the illustrative Violet--Yellow pair on the Left dataset:
+\begin{equation}
+\begin{aligned}
+    h_{\text{V--Y,L}} &= \frac{e (3.30 - 0.71)\,\mathrm{V}}{(6.950 - 5.019) \times 10^{14}\,\mathrm{Hz}} \\
+    &= \SI{2.149 \pm 0.058e-33}{\joule\second}
+\end{aligned}
+    \label{eq:ex_binary_left}
+\end{equation}
+with propagated pair uncertainty:
+\begin{equation}
+    \sigma_{h_{ij}} = |h_{ij}| \sqrt{\frac{2\sigma_V^2}{(V_{d,i} - V_{d,j})^2} + \frac{\sigma_{\nu_i}^2 + \sigma_{\nu_j}^2}{(\nu_i - \nu_j)^2}}
+    \label{eq:err_binary}
+\end{equation}
+Averaging the four systems gave $h_{\text{experiment}} = \SI{1.994 \pm 0.265e-33}{\joule\second}$ ($s = \SI{0.531e-33}{\joule\second}$) for Left and $\SI{3.252 \pm 0.584e-33}{\joule\second}$ ($s = \SI{1.168e-33}{\joule\second}$) for Right.
+
+\subsection{Graphical Regression and Work Function}
+Fitting Equation~\eqref{eq:linear_kv} by ordinary least squares independently to each side yielded:
+\begin{equation}
+\begin{aligned}
+    h_{\text{graphic,L}} &= \SI{2.139 \pm 0.179e-33}{\joule\second} \\
+    &= \SI{1.335 \pm 0.112e-14}{\electronvolt\second}
+\end{aligned}
+    \label{eq:h_left}
+\end{equation}
+for Left ($R^2 = 0.9862$), with $\Phi_{\text{L}} = \SI{6.049 \pm 0.629}{\electronvolt}$ and $\nu_{0,\text{L}} = \SI{4.531e14}{\hertz}$; and
+\begin{equation}
+\begin{aligned}
+    h_{\text{graphic,R}} &= \SI{3.320 \pm 0.763e-33}{\joule\second} \\
+    &= \SI{2.072 \pm 0.476e-14}{\electronvolt\second}
+\end{aligned}
+    \label{eq:h_right}
+\end{equation}
+for Right ($R^2 = 0.9045$), with $\Phi_{\text{R}} = \SI{9.387 \pm 2.694}{\electronvolt}$ and $\nu_{0,\text{R}} = \SI{4.530e14}{\hertz}$.
+
+% ---------- RESULTS ----------
+\section{Results}
+Tables~\ref{tab:left_results} and~\ref{tab:right_results} list the Left and Right experimental measurements matching Table~1 of the manual. Table~\ref{tab:binary_systems} summarizes the four binary system values of $h_{ij}$, and Table~\ref{tab:summary} compares all determined quantities with the manual reference values. The $K_{\max}$--$\nu$ graph for both sweeps is shown in Figure~\ref{fig:kmax_freq}.
+
+\begin{table*}[t]
+    \centering
+    \caption{Left-Arm First-Order ($m = 1$) Results ($\theta_0 = \SI{0.0}{\degree}$)}
+    \label{tab:left_results}
+    \pgfplotstabletypeset[
+        string type,
+        columns={Color,Angle_deg,Wavelength_nm,Freq_1e14Hz,V_stop_V,K_max_1e19J},
+        columns/Color/.style={column name=\textbf{Color}},
+        columns/Angle_deg/.style={column name=$\mathbf{\theta}$ (\si{\degree})},
+        columns/Wavelength_nm/.style={column name=$\mathbf{\lambda}$ (\si{\nano\meter})},
+        columns/Freq_1e14Hz/.style={column name=$\mathbf{\nu}$ ($\mathbf{10^{14}}$ \si{\hertz})},
+        columns/V_stop_V/.style={column name=$\mathbf{V_d}$ (\si{\volt})},
+        columns/K_max_1e19J/.style={column name=$\mathbf{K_{\max}}$ ($\mathbf{10^{-19}}$ \si{\joule})}
+    ]{tables/table1_left_results.csv}
+\end{table*}
+
+\begin{table*}[t]
+    \centering
+    \caption{Right-Arm First-Order ($m = 1$) Results ($\theta_0 = \SI{0.0}{\degree}$)}
+    \label{tab:right_results}
+    \pgfplotstabletypeset[
+        string type,
+        columns={Color,Angle_deg,Wavelength_nm,Freq_1e14Hz,V_stop_V,K_max_1e19J},
+        columns/Color/.style={column name=\textbf{Color}},
+        columns/Angle_deg/.style={column name=$\mathbf{\theta}$ (\si{\degree})},
+        columns/Wavelength_nm/.style={column name=$\mathbf{\lambda}$ (\si{\nano\meter})},
+        columns/Freq_1e14Hz/.style={column name=$\mathbf{\nu}$ ($\mathbf{10^{14}}$ \si{\hertz})},
+        columns/V_stop_V/.style={column name=$\mathbf{V_d}$ (\si{\volt})},
+        columns/K_max_1e19J/.style={column name=$\mathbf{K_{\max}}$ ($\mathbf{10^{-19}}$ \si{\joule})}
+    ]{tables/table2_right_results.csv}
+\end{table*}
+
+\begin{table*}[t]
+    \centering
+    \caption{Four Binary Equation Systems (Equation~\eqref{eq:h_binary}) for Left and Right Sweeps}
+    \label{tab:binary_systems}
+    \pgfplotstabletypeset[
+        string type,
+        columns={Pair,dNu_Left_1e14Hz,h_Left_1e33Js,dNu_Right_1e14Hz,h_Right_1e33Js},
+        columns/Pair/.style={column name=\textbf{Spectral Pair}},
+        columns/dNu_Left_1e14Hz/.style={column name=$\mathbf{\Delta\nu_L}$ ($\mathbf{10^{14}}$ \si{\hertz})},
+        columns/h_Left_1e33Js/.style={column name=$\mathbf{h_{ij,L}}$ ($\mathbf{10^{-33}}$ \si{\joule\second})},
+        columns/dNu_Right_1e14Hz/.style={column name=$\mathbf{\Delta\nu_R}$ ($\mathbf{10^{14}}$ \si{\hertz})},
+        columns/h_Right_1e33Js/.style={column name=$\mathbf{h_{ij,R}}$ ($\mathbf{10^{-33}}$ \si{\joule\second})}
+    ]{tables/table3_binary_systems.csv}
+\end{table*}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison of Experimental Results with Lab Manual Reference Values}
+    \label{tab:summary}
+    \resizebox{\columnwidth}{!}{%
+    \pgfplotstabletypeset[
+        string type,
+        columns={Parameter,Left_Result,Right_Result,Manual_Ref},
+        columns/Parameter/.style={column name=\textbf{Parameter}},
+        columns/Left_Result/.style={column name=\textbf{Left}},
+        columns/Right_Result/.style={column name=\textbf{Right}},
+        columns/Manual_Ref/.style={column name=\textbf{Manual Reference}}
+    ]{tables/table4_summary_comparison.csv}%
+    }
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../plots/kmax_vs_frequency.png}
+    \caption{Maximum photoelectron kinetic energy $K_{\max}$ versus incident frequency $\nu$ for the Left and Right sweeps, compared with the manual reference slope ($h = \SI{6.626e-34}{\joule\second}$).}
+    \label{fig:kmax_freq}
+\end{figure}
+
+% ---------- DISCUSSION ----------
+\section{Discussion}
+The Left measurements follow Einstein's linear photoelectric relation closely ($R^2 = 0.9862$), and both independent sweeps yield virtually identical threshold frequencies: $\nu_{0,\text{L}} = \SI{4.531e14}{\hertz}$ and $\nu_{0,\text{R}} = \SI{4.530e14}{\hertz}$. These values agree within \SI{3.21}{\percent} and \SI{3.18}{\percent} of the $\SI{4.39e14}{\hertz}$ threshold frequency shown in Figure~2 of the laboratory manual \cite{lab_manual}.
+
+In contrast, the fitted Planck constants ($h_{\text{graphic,L}} = \SI{2.139 \pm 0.179e-33}{\joule\second}$ and $h_{\text{graphic,R}} = \SI{3.320 \pm 0.763e-33}{\joule\second}$) and apparent work functions ($\SI{6.049}{\electronvolt}$ and $\SI{9.387}{\electronvolt}$) exceed the manual reference $h = \SI{6.626e-34}{\joule\second}$ ($\SI{4.136e-15}{\electronvolt\second}$). Two primary experimental factors account for this discrepancy:
+\begin{enumerate}
+    \item \textbf{Unfiltered Ultraviolet Exposure}: As noted on the data sheet, the Violet stopping potentials ($\SI{3.30}{\volt}$ Left, $\SI{5.30}{\volt}$ Right) were measured without a filter, allowing scattered higher-energy UV mercury lines to charge the electrometer ($R > \SI{e13}{\ohm}$) and steepen the $K_{\max}$--$\nu$ slope.
+    \item \textbf{Second-Order UV Overlap and Voltage Scaling}: On the Right arm, the Red reading ($V_d = \SI{1.30}{\volt}$) exceeded Yellow ($\SI{0.90}{\volt}$) due to incomplete suppression of second-order UV diffraction \cite{lab_manual}, lowering $R^2$ from $0.9862$ to $0.9045$. In addition, electrometer charging drift or gain scaling multiplies stopping voltages proportionally, increasing the slope $h$ and intercept $\Phi$ together while leaving $\nu_0 = \Phi / h$ unchanged across both arms.
+\end{enumerate}
+Random uncertainties stem from the $\pm \SI{0.1}{\degree}$ goniometer scale, visual centering of spectral lines on the photocell inlet, and stray ambient light.
+
+% ---------- CONCLUSION ----------
+\section{Conclusion}
+The photoelectric effect was observed and analyzed across four spectral lines on both Left and Right goniometer arms ($\theta_0 = \SI{0.0}{\degree}$). First-order wavelengths ranged from $\SI{431.37}{\nano\meter}$ to $\SI{624.34}{\nano\meter}$. The Left regression confirmed linear $K_{\max}$--$\nu$ dependence ($R^2 = 0.9862$) with $h_{\text{graphic,L}} = \SI{2.139 \pm 0.179e-33}{\joule\second}$ and $h_{\text{experiment,L}} = \SI{1.994 \pm 0.265e-33}{\joule\second}$, while the Right arm gave $h_{\text{graphic,R}} = \SI{3.320 \pm 0.763e-33}{\joule\second}$ and $h_{\text{experiment,R}} = \SI{3.252 \pm 0.584e-33}{\joule\second}$ ($R^2 = 0.9045$). Although unfiltered UV light on the violet line and Right-arm red-line UV overlap steepened the slopes above the manual reference ($h = \SI{6.626e-34}{\joule\second}$), both sweeps converged to $\nu_0 \approx \SI{4.53e14}{\hertz}$, within \SI{3.2}{\percent} of the manual's $\SI{4.39e14}{\hertz}$ benchmark.
+
+% ---------- ADDITIONAL RESOURCES ----------
+\section{Additional Resources}
+Complete computational notebooks, data processing pipelines, and related experimental laboratory reports are maintained in the GitHub repository.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.15\textwidth}
+        \centering
+        \qrcode[height=1.5cm]{https://github.com/ibeuler/LAB-Reports.git}
+    \end{minipage}%
+    \begin{minipage}{0.2\textwidth}
+        \raggedright
+        \caption{Scan QR code to access the GitHub repository containing analysis code and data.}
+        \label{fig:qr_code}
+    \end{minipage}
+\end{figure}
+
+\begin{thebibliography}{9}
+\bibitem{lab_manual}
+    ISTANBUL UNIVERSITY, \textit{07-PHOTOELECTRIC EFFECT Laboratory Manual}, Department of Physics, 2026.
+\end{thebibliography}
+
+\end{document}
