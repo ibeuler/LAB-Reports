@@ -1,0 +1,177 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{pgfplotstable}
+\usepackage{siunitx}
+\usepackage{qrcode}
+
+\pgfplotsset{compat=1.18}
+\sisetup{separate-uncertainty=true}
+\hypersetup{hidelinks}
+\pgfplotstableset{
+    col sep=comma,
+    every head row/.style={before row=\toprule, after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+}
+
+\begin{document}
+
+\title{10- FRANCK-HERTZ EXPERIMENT}
+\author{IBRAHIM H.I. ABUSHAWISH \\
+Istanbul University, Department of Physics \\
+Instructor: \\
+Experiment Date: 16 June 2025, Report Submission Date: 7 December 2026 \\
+Course \& Section Number: PHYS4704}
+
+\markboth{Physics Laboratory Reports}{2026}
+
+\maketitle
+
+\begin{abstract}
+The first excitation energy of mercury was estimated from the spacing of current minima in a Franck-Hertz tube. Ten resolved minima were identified in the supplied 2457-point anode-voltage and current sweep. The mean adjacent-minimum spacing was \SI{4.911(48)}{\volt}, corresponding to an excitation energy of \SI{4.911(48)}{\electronvolt}; a linear fit to minimum voltage versus minimum number gave a spacing of \SI{4.908(24)}{\volt} with $R^2=0.99981$. The measured energy differs by \SI{1.05}{\percent} from the manual value of \SI{4.860(9)}{\electronvolt}. Using the manual's constants, the associated photon wavelength was \SI{252.47(2.46)}{\nano\meter}, in the ultraviolet region.
+\end{abstract}
+
+\section{Introduction}
+The Franck-Hertz experiment demonstrates that atoms exchange energy with electrons in discrete amounts. In 1914, Franck and Hertz observed this behavior in mercury vapor by measuring the current collected from electrons accelerated through the gas. Their result provided direct evidence that atomic energy levels are quantized, rather than continuously variable \cite{lab_manual}.
+
+In the present experiment, electrons emitted by a heated cathode are accelerated toward a perforated anode in a mercury-filled tube. As an electron gains sufficient energy, an inelastic collision can excite a mercury atom. The electron then loses energy and may be unable to pass the retarding field before the collector, producing a minimum in the measured current. Repetition of these losses creates approximately periodic minima as the anode voltage increases. The objective was to determine mercury's first excitation energy from the spacing of these minima and to estimate the wavelength of the corresponding emitted photon \cite{lab_manual}.
+
+\section{Theory}
+An electron accelerated through a potential difference $U_1$ gains kinetic energy. When it transfers energy to a mercury atom in an inelastic collision, it can excite the atom from its ground state to the first excited state. For a single excitation, the energy transfer is related to the increase in accelerating voltage by
+\begin{equation}
+    \Delta E = e\,\Delta U_1,
+    \label{eq:energy-voltage}
+\end{equation}
+where $e$ is the elementary charge and $\Delta U_1$ is the voltage interval between successive current minima. Expressed in electronvolts, the numerical value of $\Delta E$ equals the interval in volts.
+
+The measured anode voltage also includes a contact-potential contribution from the anode and cathode work functions. In the notation of the manual,
+\begin{equation}
+    U_1 = U + (\phi_A-\phi_C),
+    \label{eq:contact-potential}
+\end{equation}
+where $U$ is the applied voltage and $\phi_A$ and $\phi_C$ are the respective work-function voltages. Because the same offset is present at each minimum, it cancels when successive minima are subtracted, as in Equation~\eqref{eq:energy-voltage}.
+
+If $U_{1,n}$ denotes the voltage at the $n$th successive minimum, the minima are expected to follow an approximately linear relation,
+\begin{equation}
+    U_{1,n}=U_{1,0}+n\,\Delta U_1,
+    \label{eq:minima-fit}
+\end{equation}
+where the slope is the excitation voltage and the intercept includes the initial offset. The manual's prescribed estimate is the mean of the adjacent differences,
+\begin{equation}
+    \overline{\Delta U_1}
+    =\frac{1}{N}\sum_{n=1}^{N}\left(U_{1,n+1}-U_{1,n}\right),
+    \label{eq:mean-spacing}
+\end{equation}
+with $N$ the number of intervals. Applying Equation~\eqref{eq:energy-voltage} to Equation~\eqref{eq:mean-spacing} gives the first excitation energy.
+
+When the excited mercury atom returns to its ground state, the energy difference is emitted as a photon. The energy and wavelength are related by
+\begin{equation}
+    E_{\gamma}=\frac{hc}{\lambda},
+    \label{eq:photon-energy}
+\end{equation}
+where $h$ is Planck's constant, $c$ is the speed of light, and $\lambda$ is the photon wavelength. The manual identifies the first mercury excitation as approximately \SI{4.9}{\electronvolt}, associated with ultraviolet radiation near \SI{253}{\nano\meter} \cite{lab_manual}.
+
+\section{Experimental Setup}
+The apparatus described in the manual comprises a control unit, a heated Franck-Hertz furnace containing an evacuated tube with mercury, and a computer. The tube contains a heated cathode, perforated anode (grid), and collector electrode. The cathode emits electrons; the anode accelerates them through the mercury vapor; and the collector measures the current of electrons that overcome the retarding potential. The control unit supplies the tube voltages, heater power, and temperature readout, and transfers the voltage and current signals to the computer \cite{lab_manual}.
+
+The manual describes measurements at a furnace temperature of approximately \SI{175}{\degreeCelsius} and a retarding voltage $U_2=\SI{2}{\volt}$. The supplied data file records only $U_1$ and $I_A$; it does not contain independent metadata confirming the temperature, retarding voltage, or instrument uncertainties.
+
+\section{Experimental Procedure}
+The measurement procedure followed the sequence in the laboratory manual:
+\begin{enumerate}
+    \item The control unit, Franck-Hertz furnace, mercury tube, and computer were connected as shown in the manual's setup.
+    \item The control unit was switched on and configured for Cobra PC operation.
+    \item The measurement program was configured for the Franck-Hertz apparatus. The manual specifies heating the tube to \SI{175}{\degreeCelsius} and observing the anode current as a function of $U_1$; its reference curve uses $U_2=\SI{2}{\volt}$.
+    \item Anode-voltage and anode-current readings were recorded. The supplied tab-separated file contains the measured pairs $U_1$ and $I_A$ used in this analysis.
+    \item The current minima were used to determine the first excitation energy, and Equation~\eqref{eq:photon-energy} was used to estimate the wavelength of the emitted photon.
+\end{enumerate}
+
+\section{Data Analysis}
+\subsection{Minima identification and excitation energy}
+The supplied file contained 2457 ordered voltage-current pairs spanning $U_1=\SI{0.02}{\volt}$ to \SI{59.99}{\volt} and $I_A=\SI{0.00}{\nano\ampere}$ to \SI{50.00}{\nano\ampere}. The date string in the data filename, 16062025, was interpreted as 16 June 2025 for the title block. The median voltage increment was \SI{0.020}{\volt}. Resolved minima were selected from the measured current trace using a minimum prominence of \SI{0.2}{\nano\ampere} and a separation of at least 140 samples. The prominence requirement excludes small fluctuations, while the separation prevents multiple detections within a single trough. Ten minima and nine successive intervals were retained; their measured voltages and currents are listed in Table~\ref{tab:minima}.
+
+The mean interval was calculated using Equation~\eqref{eq:mean-spacing}. Its uncertainty is the standard error of the nine measured intervals, $s_{\Delta U}/\sqrt{N}$, and does not include an instrumental voltage-scale uncertainty, which was not supplied. A separate linear regression using Equation~\eqref{eq:minima-fit} was used to check the periodicity of the minima. The resulting excitation energy is obtained from the mean interval through Equation~\eqref{eq:energy-voltage}.
+
+The wavelength was calculated from Equation~\eqref{eq:photon-energy} using the constants stated in the manual, $h=\SI{4.136e-15}{\electronvolt\second}$ and $c=\SI{2.9979e8}{\meter\per\second}$. Its uncertainty was propagated from the standard error of the mean excitation energy; uncertainties in the constants were not included.
+
+\begin{table}[H]
+    \centering
+    \caption{Resolved minima in the supplied Franck-Hertz measurement.}
+    \label{tab:minima}
+    \pgfplotstabletypeset[
+        columns={minimum_number,U1_V,IA_nA},
+        columns/minimum_number/.style={column name={Minimum}, fixed, precision=0},
+        columns/U1_V/.style={column name={$U_1$ (V)}, fixed, precision=2},
+        columns/IA_nA/.style={column name={$I_A$ (nA)}, fixed, precision=2}
+    ]{tables/minima_spacing.csv}
+\end{table}
+
+\section{Results}
+The mean of the nine adjacent voltage intervals was \SI{4.911(48)}{\volt}, giving a first excitation energy of \SI{4.911(48)}{\electronvolt}. The linear fit to the ten minima gave a slope of \SI{4.908(24)}{\volt} per minimum and $R^2=0.99981$, consistent with the mean-spacing method. The minima and regression are shown in Figure~\ref{fig:curve} and Figure~\ref{fig:minima-fit}, respectively.
+
+The result was compared with the manual's reference value of \SI{4.860(9)}{\electronvolt}. The measured mean is \SI{1.05}{\percent} higher. The wavelength derived from the measured energy was \SI{252.47(2.46)}{\nano\meter}, compared with approximately \SI{253}{\nano\meter} stated in the manual.
+
+\begin{table}[H]
+    \centering
+    \caption{Measured excitation energy and associated photon wavelength compared with manual references.}
+    \label{tab:summary}
+    \begin{tabular}{lll}
+        \toprule
+        Quantity & Measured & Manual reference \\
+        \midrule
+        First excitation energy & \SI{4.911(48)}{\electronvolt} & \SI{4.860(9)}{\electronvolt} \\
+        Photon wavelength & \SI{252.47(2.46)}{\nano\meter} & \SI{253}{\nano\meter} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../plots/franck_hertz_curve.png}
+    \caption{Measured anode current as a function of anode voltage. Red markers show the resolved current minima used to calculate the excitation energy.}
+    \label{fig:curve}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{../plots/franck_hertz_minima_fit.png}
+    \caption{Minimum voltage versus successive minimum number. The fitted slope gives an independent estimate of the excitation voltage.}
+    \label{fig:minima-fit}
+\end{figure}
+
+\section{Discussion}
+The repeated minima in the measured current-voltage curve and their near-linear progression with minimum number are consistent with repeated inelastic excitation of mercury atoms. The regression quality, $R^2=0.99981$, indicates that the selected minima are well described by an approximately constant voltage spacing over this sweep. The mean-spacing estimate, \SI{4.911(48)}{\electronvolt}, is close to the manual's \SI{4.860(9)}{\electronvolt} reference and to the \SI{4.9}{\electronvolt} first excitation described in the apparatus theory. The corresponding wavelength is also consistent with the manual's ultraviolet value of approximately \SI{253}{\nano\meter}; the photon lies in the ultraviolet region.
+
+The reported uncertainty reflects the scatter among adjacent intervals only. It does not account for voltage calibration, finite voltage resolution, or changes in tube conditions. The measurement file is rounded to \SI{0.01}{\volt} in voltage, and the temperature and retarding voltage are not recorded in the file, so these possible systematic contributions cannot be quantified from the available data. The manual notes that the minima are broadened by the initial thermal distribution of electron velocities. Contact-potential offsets do not affect the spacing method because a constant offset cancels between successive minima, as described by Equation~\eqref{eq:contact-potential}. The measured oscillations therefore support the quantized-energy interpretation, while the missing acquisition metadata limits a complete uncertainty budget.
+
+\section{Conclusion}
+The Franck-Hertz current minima were used to determine the first excitation energy of mercury. Averaging nine successive intervals gave \SI{4.911(48)}{\electronvolt}; a linear fit yielded a consistent spacing of \SI{4.908(24)}{\volt} with $R^2=0.99981$. The mean result is \SI{1.05}{\percent} above the manual reference of \SI{4.860(9)}{\electronvolt}. The associated photon wavelength, \SI{252.47(2.46)}{\nano\meter}, is in the ultraviolet and agrees with the manual's approximate \SI{253}{\nano\meter} value within the reported uncertainty.
+
+\section{Additional Resources}
+The analysis notebook, measurement data, and related experiment files are available in the \href{https://github.com/ibeuler/LAB-Reports}{LAB-Reports repository}.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.15\textwidth}
+        \centering
+        \qrcode[height=1.5cm]{https://github.com/ibeuler/LAB-Reports.git}
+    \end{minipage}%
+    \begin{minipage}{0.2\textwidth}
+        \raggedright
+        \caption{Access the GitHub repository for source code and related experiments.}
+        \label{fig:qr-code}
+    \end{minipage}
+\end{figure}
+
+\begin{thebibliography}{9}
+\bibitem{lab_manual}
+    Istanbul University, Department of Physics, \textit{Atomic and Molecular Physics Laboratory Manual}, Experiment 10: Franck-Hertz Experiment, supplied course manual.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\title{\textbf{Pre-Experiment Overview:\\ Characteristic X-rays of Copper}}
+\author{IBRAHIM H.I. ABUSHAWISH \\ Istanbul University, Department of Physics}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Purpose of the Experiment}
+The experiment examines copper X-ray intensity as a function of Bragg angle using LiF and KBr analyser crystals. The characteristic $K_\alpha$ and $K_\beta$ line energies are determined from the measured peak angles and compared with the energies predicted from copper's atomic energy-level diagram.
+
+\section*{Theory and Physical Significance}
+When energetic electrons strike the copper anode of an X-ray tube, they produce a continuous bremsstrahlung spectrum. If an impact removes an electron from the K shell, an electron from a higher shell may fill the vacancy and emit an X-ray photon. Because the relevant shell-energy differences are specific to copper, these discrete lines are called characteristic X-rays. A transition from the L shell to the K shell produces $K_\alpha$ radiation; a transition from the M shell to the K shell produces $K_\beta$ radiation. The manual gives the corresponding energy-level predictions as approximately $8.038\,\mathrm{keV}$ for $K_\alpha$ and $8.905\,\mathrm{keV}$ for $K_\beta$.
+
+The analyser crystal selects wavelengths from the mixed X-ray spectrum by Bragg diffraction. Constructive interference occurs when
+\begin{equation}
+    2d\sin\theta=n\lambda,
+\end{equation}
+where $d$ is the crystal interplanar spacing, $\theta$ is the glancing (Bragg) angle, and $n$ is the diffraction order. Converting wavelength to photon energy with $E=hc/\lambda$ gives
+\begin{equation}
+    E=\frac{nhc}{2d\sin\theta}.
+\end{equation}
+Here $h$ is Planck's constant and $c$ is the speed of light. Thus each characteristic peak's angle, together with the known analyser spacing and diffraction order, yields its photon energy. The PHYWE manual specifies $d=2.014\times10^{-10}\,\mathrm{m}$ for LiF (200) and $d=3.290\times10^{-10}\,\mathrm{m}$ for KBr (200). Observing the same characteristic transitions with different crystals and diffraction orders provides a comparison of the inferred energies with the copper level diagram.
+
+\section*{Apparatus and Preparation}
+The listed apparatus comprises a PHYWE XR 4.0 expert X-ray unit (35 kV), X-ray goniometer, copper X-ray tube, analyser crystals (LiF and KBr), and Geiger--Müller counter tube. The goniometer block and analyser crystal are mounted in the chamber, and the counter tube is secured on the guide rail with its diaphragm installed. The manual calls for checking that the software's selected analyser crystal matches the crystal in the apparatus and performing goniometer auto-calibration before acquiring spectra.
+
+\section*{Experimental Plan}
+\begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \item Connect the X-ray unit to the measurement software. For each analyser crystal, collect the intensity spectrum versus Bragg angle using the manual's settings: $1{:}2$ goniometer coupling, $0.1^\circ$ angle steps, a $2\,\mathrm{s}$ gate time, and an anode setting of $U_A=35\,\mathrm{kV}$ and $I_A=1\,\mathrm{mA}$. The scan range is $4^\circ$--$55^\circ$ for LiF and $3^\circ$--$75^\circ$ for KBr.
+    \item Identify the characteristic $K_\alpha$ and $K_\beta$ peaks above the continuous bremsstrahlung background, and record their glancing angles and the associated diffraction orders.
+    \item Use the appropriate interplanar spacing for each crystal and the Bragg relation to calculate the photon energies. Compare the values obtained with LiF and KBr, and with different diffraction orders where visible, against the copper energy-level predictions in the manual.
+\end{enumerate}
+The outcome to be assessed is the agreement and consistency of the characteristic-line energies, not an assumed experimental value.
+
+\section*{Source}
+PHYWE, \textit{Characteristic X-rays of copper}, experiment P2540105, especially the theory, equipment, setup/procedure, and evaluation sections.
+
+\end{document}

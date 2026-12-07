@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\title{\textbf{Pre-Experiment Overview:\\ Compton Scattering of X-rays}}
+\author{IBRAHIM H.I. ABUSHAWISH \\ Istanbul University, Department of Physics}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Purpose of the Experiment}
+This experiment uses X-rays scattered by an acrylic-glass block to determine the electron Compton wavelength indirectly. The work has three parts: characterize the wavelength dependence of an aluminium absorber's transmission; measure the scattered radiation at $60^\circ$, $90^\circ$, and $120^\circ$ both with and without the absorber; and use the transmission calibration to infer the wavelength change and hence the Compton wavelength.
+
+\section*{Theory and Physical Significance}
+Compton scattering is an inelastic collision between an X-ray photon and an electron that can be treated as initially at rest. The photon transfers energy and momentum to the electron, leaving with lower energy and therefore a longer wavelength. Applying conservation of energy and momentum gives the Compton wavelength-shift relation
+\begin{equation}
+    \Delta\lambda = \lambda_2-\lambda_1
+    = \frac{h}{m_e c}\left(1-\cos\theta\right)
+    = \lambda_C\left(1-\cos\theta\right),
+\end{equation}
+where $\lambda_1$ and $\lambda_2$ are the photon wavelengths before and after scattering, $\theta$ is the photon scattering angle, $h$ is Planck's constant, $m_e$ is the electron rest mass, and $c$ is the speed of light. The electron Compton wavelength is
+\begin{equation}
+    \lambda_C = \frac{h}{m_e c}.
+\end{equation}
+At $\theta=90^\circ$, the wavelength change equals $\lambda_C$; the PHYWE manual gives the reference value $\lambda_C=2.426\,\mathrm{pm}$. This angular dependence is a direct consequence of treating radiation as photons carrying momentum, rather than as a purely classical wave.
+
+The experiment obtains wavelengths through aluminium transmission rather than directly resolving individual scattered photon energies. The absorber's transmission varies with wavelength and is calibrated by measuring X-ray intensity with and without the aluminium sheet. The LiF analyser crystal relates its Bragg angle $\theta_B$ to wavelength through
+\begin{equation}
+    2d\sin\theta_B=n\lambda,
+\end{equation}
+where $d=201.4\,\mathrm{pm}$ is the LiF (200) interplanar spacing and $n$ is the diffraction order (first order in the transmission calibration). For the scattering measurements, compare the corrected transmission of the incident and scattered radiation and use the calibration curve to infer their wavelengths.
+
+The Geiger--Müller counter has a dead time $\tau=90\,\mu\mathrm{s}$. If its measured count rate is $r$, the manual's correction for the true rate is
+\begin{equation}
+    r^*=\frac{r}{1-r\tau}.
+\end{equation}
+For the calibration, transmission is the ratio of corrected rates with and without absorber, $T(\lambda)=r^*_{\mathrm{with}}/r^*_{\mathrm{without}}$. Use corrected count rates consistently when forming transmission ratios.
+
+\section*{Apparatus and Preparation}
+The PHYWE setup uses an XR 4.0 X-ray unit with a copper X-ray tube, X-ray goniometer and Geiger--Müller counter tube. The Compton arrangement additionally uses an acrylic-glass scatterer, an aluminium absorber, and the LiF analyser crystal. Before beginning, identify the goniometer and detector positions, the absorber positions in the incident and scattered beam paths, and the counter dead-time correction required for the data.
+
+\section*{Experimental Plan}
+\begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \item For the aluminium transmission scan, use the manual's $1{:}2$ coupling, $100\,\mathrm{s}$ gate time, $0.1^\circ$ angle steps, and $5.5^\circ$--$9.5^\circ$ scan range, with $U_A=35\,\mathrm{kV}$ and $I_A=1\,\mathrm{mA}$. Measure the count rate with and without the absorber, apply the counter dead-time correction, use Bragg's law to convert angle to wavelength, and plot transmission against wavelength to obtain the calibration curve.
+    \item Place the acrylic-glass block in the beam and measure the scattered intensity at $60^\circ$, $90^\circ$, and $120^\circ$, both without an absorber and with it in the appropriate beam path. The incident-beam absorber measurement characterizes the unscattered radiation; placing the absorber after the scatterer probes the scattered radiation.
+    \item Correct the measured rates, calculate the corresponding transmission ratios, and use the calibration curve to infer the incident and scattered wavelengths. Determine $\Delta\lambda$ and use the Compton relation at the measured scattering angles to obtain an experimental estimate of $\lambda_C$.
+\end{enumerate}
+The measurements are intended to show that the wavelength change depends on scattering angle and to compare the inferred Compton wavelength with the theoretical reference. No measurement results are specified in this pre-experiment overview.
+
+\section*{Source}
+PHYWE, experiment P2541705, \textit{Compton scattering of X-rays}. The content follows the manual's theory, setup/procedure, and evaluation sections.
+
+\end{document}
