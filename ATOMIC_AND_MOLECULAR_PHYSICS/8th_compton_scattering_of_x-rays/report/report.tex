@@ -1,0 +1,251 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{pgfplotstable}
+\usepackage{siunitx}
+\usepackage{qrcode}
+
+\pgfplotsset{compat=1.18}
+\sisetup{separate-uncertainty=true}
+\hypersetup{hidelinks}
+\pgfplotstableset{
+    col sep=comma,
+    every head row/.style={before row=\toprule, after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+}
+
+\begin{document}
+
+\title{Compton Scattering of X-rays}
+\author{IBRAHIM H.I. ABUSHAWISH \\
+Istanbul University, Department of Physics \\
+Instructor: \\
+Experiment Date: , Report Submission Date: \\
+Course \& Section Number: PHYS4704}
+
+\markboth{Physics Laboratory Reports}{2026}
+\maketitle
+
+\begin{abstract}
+The Compton effect was investigated with X-rays diffracted from a LiF (200) crystal and transmitted through an aluminium absorber. Bragg angles in first and second diffraction orders were converted to wavelengths using \(d=\SI{201.4}{\pico\meter}\). Aluminium transmission was measured at \(7.5^\circ\)--\(9.5^\circ\) and fitted against wavelength as \(T=(-0.013950)\lambda+\SI{1.116443}{}\), with \(R^2=0.992846\). The supplied Compton count totals \(N_3=576\), \(N_4=272\), and \(N_5=201\) give raw transmission ratios \(T_1=0.472222\) and \(T_2=0.348958\). Applying the calibration fit gives wavelengths of \SI{46.182}{\pico\meter} and \SI{55.018}{\pico\meter}, respectively, and an inferred wavelength difference of \SI{8.836}{\pico\meter}. This result exceeds the theoretical electron Compton wavelength \(\lambda_C=\SI{2.426}{\pico\meter}\); the difference indicates that the supplied count totals or their scattering-angle assignment are not sufficient for a quantitative determination without the missing gate time and angle labels.
+\end{abstract}
+
+\section{Introduction}
+X-rays can undergo inelastic scattering from weakly bound electrons in a material. In the Compton process, the incident photon transfers momentum and energy to a recoil electron, so the scattered photon has lower energy and a longer wavelength. The effect is not explained by classical elastic scattering and provides direct evidence for the particle nature of electromagnetic radiation.
+
+In this experiment, a copper X-ray tube produced the incident radiation, and an LiF analyser crystal was used to resolve wavelength through Bragg diffraction. Aluminium transmission was recorded as a function of wavelength and then used as a calibration to interpret count ratios from the Compton arrangement. The wavelength dependence of aluminium absorption therefore linked the direct Bragg-angle measurements to the scattered X-ray wavelengths.
+
+\section{Theory}
+\subsection{Compton Wavelength Shift}
+Application of energy and momentum conservation to a photon--electron collision gives the wavelength of the scattered photon as
+\begin{equation}
+    \lambda_2-\lambda_1
+    = \frac{h}{m_e c}\left(1-\cos\theta\right)
+    = \lambda_C\left(1-\cos\theta\right),
+    \label{eq:compton_shift}
+\end{equation}
+where \(\lambda_1\) is the incident wavelength, \(\lambda_2\) is the scattered wavelength, \(\theta\) is the photon scattering angle, \(m_e\) is the electron rest mass, \(h\) is Planck's constant, \(c\) is the speed of light, and \(\lambda_C=h/(m_ec)=\SI{2.426}{\pico\meter}\) is the electron Compton wavelength. At \(\theta=\SI{90}{\degree}\), Equation~\eqref{eq:compton_shift} predicts \(\Delta\lambda=\lambda_C\).
+
+\subsection{Bragg Diffraction and Wavelength Calibration}
+The LiF (200) analyser crystal has interplanar spacing \(d=\SI{201.4}{\pico\meter}\). Constructive interference occurs for
+\begin{equation}
+    2d\sin\theta_B=n\lambda,
+    \label{eq:bragg}
+\end{equation}
+where \(\theta_B\) is the Bragg angle and \(n\) is the diffraction order. The first-order wavelength was obtained as
+\begin{equation}
+    \lambda=\frac{2d\sin\theta_B}{n}.
+    \label{eq:bragg_wavelength}
+\end{equation}
+
+The aluminium transmission is defined by the corrected count-rate ratio
+\begin{equation}
+    T=\frac{N_{\mathrm{with}}}{N_{\mathrm{without}}},
+    \label{eq:transmission}
+\end{equation}
+where \(N_{\mathrm{with}}\) and \(N_{\mathrm{without}}\) denote counts measured with and without the absorber. A linear fit to the narrow-range transmission calibration was used to infer wavelength:
+\begin{equation}
+    T=a\lambda+b.
+    \label{eq:calibration_fit}
+\end{equation}
+
+\subsection{Dead-Time Correction}
+For a Geiger--Muller counter with dead time \(\tau\), the true count rate is
+\begin{equation}
+    n^*=\frac{n}{1-n\tau}.
+    \label{eq:dead_time}
+\end{equation}
+For the PHYWE setup, \(\tau=\SI{90}{\micro\second}\). Count totals require the gate time before a count-rate correction can be applied because the measured count rate is \(n=N/\Delta t\).
+
+\section{Experimental Setup}
+The measurement setup consisted of:
+\begin{enumerate}
+    \item An XR 4.0 X-ray unit with a copper X-ray tube operated according to the manual.
+    \item An X-ray goniometer and a LiF (200) analyser crystal with \(d=\SI{201.4}{\pico\meter}\).
+    \item A Geiger--Muller counter tube with dead time \(\tau=\SI{90}{\micro\second}\).
+    \item A narrow X-ray collimation arrangement and the aluminium absorber.
+    \item An acrylic-glass scatterer for the Compton measurements.
+\end{enumerate}
+
+\section{Experimental Procedure}
+For the wavelength calibration, the goniometer angle was varied from \(\SI{7.5}{\degree}\) to \(\SI{9.5}{\degree}\) in \(\SI{0.1}{\degree}\) steps. At each angle, the aluminium transmission was recorded and the corresponding wavelength was calculated with Equation~\eqref{eq:bragg_wavelength}. The data were plotted as transmission versus wavelength and fitted with Equation~\eqref{eq:calibration_fit}.
+
+The supplied Compton count totals were compared as count ratios. The two incident/scattered transmission quantities were calculated from \(N_3\), \(N_4\), and \(N_5\):
+\begin{equation}
+    T_1=\frac{N_4}{N_3}, \qquad T_2=\frac{N_5}{N_3}.
+    \label{eq:compton_ratios}
+\end{equation}
+The calibration fit was then used to infer \(\lambda_1\) and \(\lambda_2\), and the wavelength difference was obtained with Equation~\eqref{eq:compton_shift}.
+
+\section{Data Analysis}
+\subsection{Bragg-Angle Conversion}
+The supplied first- and second-order Bragg-angle data are listed in Table~\ref{tab:bragg_angles}. Using Equation~\eqref{eq:bragg_wavelength}, the \(\SI{20.0}{\degree}\) and \(\SI{43.5}{\degree}\) entries give \(\lambda=\SI{137.8}{\pico\meter}\), while the \(\SI{22.3}{\degree}\) and \(\SI{49.8}{\degree}\) entries give \(\lambda=\SI{153.0}{\pico\meter}\). The agreement between first- and second-order calculations supports consistent application of the LiF diffraction relation.
+
+\begin{table}[H]
+    \centering
+    \caption{Bragg-angle and wavelength pairs derived from the supplied table.}
+    \label{tab:bragg_angles}
+    \pgfplotstabletypeset[
+        string type,
+        columns={Diffraction_order,Crystal_angle_theta_deg,Wavelength_pm},
+        columns/Diffraction_order/.style={column name=\textbf{Order}},
+        columns/Crystal_angle_theta_deg/.style={column name=$\mathbf{\theta_B}$ (\si{\degree})},
+        columns/Wavelength_pm/.style={column name=$\mathbf{\lambda}$ (\si{\pico\meter})}
+    ]{tables/bragg_angles.csv}
+\end{table}
+
+\subsection{Aluminium Transmission Calibration}
+Table~\ref{tab:transmission_calibration} lists the supplied transmission data and wavelengths converted with \(d=\SI{201.4}{\pico\meter}\). Ordinary linear regression gave
+\begin{equation}
+    T=(-0.013949627)\lambda+1.116443274,
+    \label{eq:fit_calibration}
+\end{equation}
+with \(R^2=0.992846\). Figure~\ref{fig:transmission_calibration} shows the data and fitted line.
+
+\begin{table*}[t]
+    \centering
+    \caption{LiF Bragg-angle scan and aluminium transmission calibration data.}
+    \label{tab:transmission_calibration}
+    \pgfplotstabletypeset[
+        string type,
+        columns={Bragg_angle_deg,Wavelength_pm,Transmission},
+        columns/Bragg_angle_deg/.style={column name=$\mathbf{\theta_B}$ (\si{\degree})},
+        columns/Wavelength_pm/.style={column name=$\mathbf{\lambda}$ (\si{\pico\meter})},
+        columns/Transmission/.style={column name=$T$}
+    ]{tables/aluminium_transmission.csv}
+\end{table*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../plots/aluminium_transmission_vs_wavelength.png}
+    \caption{Aluminium transmission versus X-ray wavelength obtained from the LiF Bragg-angle scan.}
+    \label{fig:transmission_calibration}
+\end{figure}
+
+\subsection{Compton Count Ratios}
+Table~\ref{tab:compton_counts} lists the supplied count totals. The ratios are
+\begin{equation}
+    T_1=\frac{272}{576}=0.472222,
+    \label{eq:t1_example}
+\end{equation}
+\begin{equation}
+    T_2=\frac{201}{576}=0.348958.
+    \label{eq:t2_example}
+\end{equation}
+Inversion of Equation~\eqref{eq:fit_calibration} gives
+\begin{equation}
+    \lambda_1=\frac{T_1-b}{a}=\SI{46.182}{\pico\meter},
+    \label{eq:lambda1_result}
+\end{equation}
+\begin{equation}
+    \lambda_2=\frac{T_2-b}{a}=\SI{55.018}{\pico\meter}.
+    \label{eq:lambda2_result}
+\end{equation}
+Therefore,
+\begin{equation}
+    \Delta\lambda=\lambda_2-\lambda_1=\SI{8.836}{\pico\meter}.
+    \label{eq:delta_result}
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Total counts recorded for the Compton measurement.}
+    \label{tab:compton_counts}
+    \pgfplotstabletypeset[
+        string type,
+        columns={Quantity,Total_count},
+        columns/Quantity/.style={column name=\textbf{Quantity}},
+        columns/Total_count/.style={column name=\textbf{Total count}}
+    ]{tables/compton_count_totals.csv}
+\end{table}
+
+\section{Results}
+The first-order Bragg pair at \(\SI{20.0}{\degree}\) and \(\SI{22.3}{\degree}\) corresponds to \SI{137.8}{\pico\meter} and \SI{153.0}{\pico\meter}, respectively. The second-order entries at \(\SI{43.5}{\degree}\) and \(\SI{49.8}{\degree}\) give the same two wavelengths after division by \(n=2\), as summarized in Table~\ref{tab:bragg_angles}.
+
+The narrow-range aluminium calibration has the linear relation in Equation~\eqref{eq:fit_calibration} and is reproduced in Figure~\ref{fig:transmission_calibration}. From the supplied counts, \(T_1=0.472222\) and \(T_2=0.348958\). Equation~\eqref{eq:lambda1_result} and Equation~\eqref{eq:lambda2_result} give inferred wavelengths of \SI{46.182}{\pico\meter} and \SI{55.018}{\pico\meter}. Their difference is \SI{8.836}{\pico\meter}, as listed in Table~\ref{tab:compton_summary}.
+
+\begin{table}[H]
+    \centering
+    \caption{Summary of the aluminium calibration and Compton-count analysis.}
+    \label{tab:compton_summary}
+    \begin{tabular}{l c}
+        \toprule
+        Quantity & Result \\
+        \midrule
+        Calibration slope & \(-0.013949627\) \\
+        Calibration intercept & \(1.116443274\) \\
+        \(R^2\) & \(0.992846\) \\
+        \(T_1=N_4/N_3\) & \(0.472222\) \\
+        \(T_2=N_5/N_3\) & \(0.348958\) \\
+        \(\lambda_1\) & \SI{46.182}{\pico\meter} \\
+        \(\lambda_2\) & \SI{55.018}{\pico\meter} \\
+        \(\Delta\lambda\) & \SI{8.836}{\pico\meter} \\
+        \(\lambda_C\), theoretical & \SI{2.426}{\pico\meter} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Discussion}
+The experiment was conducted and explained by the tutors, and the raw measurements were supplied by them. The report therefore focuses on the tutor-explained methodology, the manual-based theoretical interpretation, and the numerical analysis of the provided data. Direct student observation and an independent uncertainty assessment of the apparatus were not available.
+
+The Bragg-angle measurements demonstrate the consistency required to use the LiF analyser for wavelength determination. For the first-order measurements, Equation~\eqref{eq:bragg_wavelength} gives \SI{137.8}{\pico\meter} and \SI{153.0}{\pico\meter}. The corresponding second-order angles give the same values when \(n=2\) is used. Thus, the crystal spacing and diffraction relation describe both order pairs consistently.
+
+The aluminium calibration is strongly linear over \SI{7.5}{\degree}--\SI{9.5}{\degree}, with \(R^2=0.992846\). The negative slope is physically consistent with increasing attenuation of the X-ray beam as wavelength increases in the narrow calibration range. Figure~\ref{fig:transmission_calibration} also shows that the measured transmission decreases smoothly across the scan.
+
+The Compton count ratios are \(T_1=0.472222\) and \(T_2=0.348958\). Applying the supplied calibration fit gives \SI{46.182}{\pico\meter} and \SI{55.018}{\pico\meter}. The resulting wavelength difference is \SI{8.836}{\pico\meter}. This is \SI{264.2}{\percent} larger than the theoretical electron Compton wavelength \(\lambda_C=\SI{2.426}{\pico\meter}\), indicating that a valid Compton wavelength was not established by the supplied totals alone.
+
+Several data limitations explain the discrepancy. No gate time is provided, so the supplied totals cannot be converted to count rates or corrected consistently with Equation~\eqref{eq:dead_time}. The count labels in Table~\ref{tab:compton_counts} are not linked to the \SI{60}{\degree}, \SI{90}{\degree}, or \SI{120}{\degree} scattering angles. In addition, \(N_2=138\) cannot be assigned to a known absorber or background position from the pasted heading. A complete calculation would require corrected \(N_3^*\), \(N_4^*\), and \(N_5^*\) values for each scattering angle, the corresponding gate time, and the calibration fit used for that beam spectrum.
+
+Even with these limitations, the Bragg and calibration portions of the data are internally consistent. Random count uncertainty would contribute to the transmission ratios, while dead-time loss would add a systematic effect at high count rates. Incorrect absorber placement, scattered-beam alignment, or an unassigned angle would introduce larger systematic errors. The result should therefore be interpreted as a data-quality check rather than a measured Compton wavelength.
+
+\section{Conclusion}
+The LiF Bragg-angle measurements were consistent with the crystal relation for both first- and second-order diffraction. The aluminium transmission scan was fitted with \(T=(-0.013949627)\lambda+1.116443274\), where \(\lambda\) is in picometres and \(R^2=0.992846\).
+
+Using the supplied count totals, the raw transmission ratios were \(T_1=0.472222\) and \(T_2=0.348958\), yielding \SI{46.182}{\pico\meter} and \SI{55.018}{\pico\meter}. The inferred difference was \SI{8.836}{\pico\meter}, much larger than the reference \SI{2.426}{\pico\meter}. The Compton result is inconclusive until the scattering-angle assignment, gate time, and dead-time-corrected count rates are supplied.
+
+\section{Additional Resources}
+The analysis notebook and exported data tables are maintained in the experiment repository.
+
+\begin{figure}[H]
+    \centering
+    \qrcode[height=1.5cm]{https://github.com/ibeuler/LAB-Reports.git}
+    \caption{Scan to access the LAB-Reports GitHub repository.}
+    \label{fig:qr_code}
+\end{figure}
+
+\begin{thebibliography}{9}
+\bibitem{lab_manual}
+PHYWE, \textit{Compton Scattering of X-rays}, Experiment P2541705, PHYWE Systeme GmbH \& Co. KG.
+
+\bibitem{compton_reference}
+Istanbul University, Department of Physics, \textit{Atomic and Molecular Physics Laboratory Manual}, 2025.
+\end{thebibliography}
+
+\end{document}
+

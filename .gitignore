@@ -28,7 +28,7 @@ DOC-20241006-WA0002..pdf
 .vscode
 *.md
 !README.md
-
+9th_Characteristic_X-rays_of_copper
 ## Bibliography auxiliary files (bibtex/biblatex/biber):
 *.bbl
 *.bcf
